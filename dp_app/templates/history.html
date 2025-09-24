@@ -1,0 +1,101 @@
+{% extends "try.html" %}
+{% block body %}
+  <style>
+    h2 {
+    margin-top: 10px;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: #3f72af;
+    font-weight: 700;
+    text-align: center;
+    position: relative;
+  }
+
+    h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: #00adb5;
+    margin: 12px auto 0;
+    border-radius: 2px;
+  }
+
+    .history-container {
+      max-width: 96%;
+      margin: 0 auto 60px auto;
+      padding: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    thead {
+      background: linear-gradient(to right, #3f72af, #5ea3d3);
+      color: white;
+    }
+
+    th,td {
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 14px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      border: 1px solid #ddd;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tbody tr:hover {
+      background-color: #e3f2fd;
+      transition: background-color 0.3s;
+    }
+  </style>
+
+  <h2>Prediction History</h2>
+  <div class="history-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Fever</th>
+        <th>Headache</th>
+        <th>Nausea</th>
+        <th>Vomiting</th>
+        <th>Fatigue</th>
+        <th>Joint Pain</th>
+        <th>Skin Rash</th>
+        <th>Cough</th>
+        <th>Weight Loss</th>
+        <th>Yellow Eyes</th>
+        <th>Disease</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in his %}
+        <tr>
+          <td>{{h.id}}</td>
+          <td>{{h.fever}}</td>
+          <td>{{h.headache}}</td>
+          <td>{{h.nausea}}</td>
+          <td>{{h.vomiting}}</td>
+          <td>{{h.fatigue}}</td>
+          <td>{{h.joint_pain}}</td>
+          <td>{{h.skin_rash}}</td>
+          <td>{{h.cough}}</td>
+          <td>{{h.weight_loss}}</td>
+          <td>{{h.yellow_eyes}}</td>
+          <td>{{h.res}}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+{% endblock body %}
